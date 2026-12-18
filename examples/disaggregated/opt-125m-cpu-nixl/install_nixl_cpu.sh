@@ -2,8 +2,8 @@
 
 set -euo pipefail
 
-NIXL_VERSION="${NIXL_VERSION:-v1.3.0}"
-VLLM_VERSION="${VLLM_VERSION:-0.25.0}"
+NIXL_VERSION="${NIXL_VERSION:-v1.6.0}"
+VLLM_VERSION="${VLLM_VERSION:-0.35.0}"
 # Upstream v1.3.0 still declares project.version = "1.2.0".
 if [[ "${NIXL_VERSION#v}" == "1.3.0" ]]; then
     NIXL_WHEEL_VERSION="${NIXL_WHEEL_VERSION:-1.2.0}"

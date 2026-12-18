@@ -76,7 +76,7 @@ startup:
 | `decode.dp_size` | integer | **yes** | — | Total number of decode data-parallel instances. |
 | `decode.world_size_per_node` | integer | **yes** | — | Number of GPUs / workers per decode node. |
 | `scheduling` | string | no | `loadbalanced` | Registered policy name: `roundrobin`, `loadbalanced`, `consistent_hash`, `power_of_two`, or `cache_aware`. See [Scheduling Policies](scheduling.md) for options and the extension interface. |
-| `disaggregated_mode` | string | no | `direct` | KV transfer mode. `direct`, `nixl`, and `zmq` are supported. |
+| `disaggregated_mode` | string | no | `direct` | KV transfer mode. `direct`, `nixl`, and `zmq` are supported. `nixl` works with vLLM's pull (`NixlConnector`) and push (`NixlPushConnector`) connectors. |
 | `first_token_source` | string | no | `decode` | Backend that provides the first client-visible token. `prefill` and `decode` are supported uniformly in direct, NIXL, and ZMQ modes. |
 | `admin_api_key` | string | no | `""` | API key for admin endpoints. Can also be set via `ADMIN_API_KEY` env var. |
 | `openai_api_key` | string | no | `""` | API key for OpenAI-compatible endpoints. Can also be set via `OPENAI_API_KEY` env var. |

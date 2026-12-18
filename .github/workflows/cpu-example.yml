@@ -82,6 +82,11 @@ jobs:
         run: |
           export PATH="${GITHUB_WORKSPACE}/.venv/bin:${PATH}"
           bash examples/disaggregated/opt-125m-cpu-nixl/run_all.sh
+      - name: Run 1P1D disaggregated CPU lifecycle test (NIXL push)
+        run: |
+          export PATH="${GITHUB_WORKSPACE}/.venv/bin:${PATH}"
+          NIXL_CONNECTOR=NixlPushConnector \
+            bash examples/disaggregated/opt-125m-cpu-nixl/run_all.sh
       - name: Upload logs on failure
         if: failure()
         uses: actions/upload-artifact@v7

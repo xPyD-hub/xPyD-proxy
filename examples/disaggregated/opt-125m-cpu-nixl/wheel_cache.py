@@ -48,7 +48,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("command", choices=("fingerprint", "select"))
     parser.add_argument("--nixl", required=True)
-    parser.add_argument("--vllm", default="0.25.0")
+    parser.add_argument("--vllm", default="0.35.0")
     parser.add_argument("--wheel-version")
     parser.add_argument("--directory", type=Path)
     args = parser.parse_args()

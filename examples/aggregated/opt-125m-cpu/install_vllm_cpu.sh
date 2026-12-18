@@ -2,7 +2,7 @@
 
 set -euo pipefail
 
-VLLM_CPU_NIGHTLY_VERSION="${VLLM_CPU_NIGHTLY_VERSION:-0.25.2.dev202607190821}"
+VLLM_CPU_NIGHTLY_VERSION="${VLLM_CPU_NIGHTLY_VERSION:-0.35.1.dev202612160153}"
 
 python -m pip install "numpy<2"
 python -m pip install \

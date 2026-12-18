@@ -49,6 +49,12 @@ Run a multi-node lifecycle with its matching configuration and node counts:
 ./run_topology.sh xpyd_2p2d.yaml 2 2
 ```
 
+By default the backends use vLLM's pull-mode `NixlConnector`. Set
+`NIXL_CONNECTOR=NixlPushConnector` to run the same lifecycle in push mode; the
+proxy pairs the prefill and decode requests with a shared
+`kv_transfer_params.transfer_id` in both modes, so no proxy configuration
+changes are needed.
+
 The 1P1D lifecycle uses `run_all.sh`. Multi-node configurations use
 `run_topology.sh <config> <prefill-count> <decode-count>`. Both start xPyD
 before the backends, check HTTP 503 while the topology is incomplete, discover
