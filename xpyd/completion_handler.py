@@ -205,6 +205,7 @@ def build_kv_prepare_request(
     request: dict,
     is_chat: bool,
     disaggregated_mode: str = "direct",
+    transfer_id: str | None = None,
 ) -> dict:
     """Build the KV-prepare request with max_tokens=1."""
     kv_prepare_request = request.copy()
@@ -222,6 +223,9 @@ def build_kv_prepare_request(
             "remote_host": None,
             "remote_port": None,
         }
+        if transfer_id:
+            # Pairs P and D in NIXL push mode; pull mode ignores it.
+            kv_prepare_request["kv_transfer_params"]["transfer_id"] = transfer_id
     return kv_prepare_request
 
 
@@ -658,10 +662,14 @@ async def handle_completion(
             else:
                 zmq_prompt_tokens = tokenize_zmq_prompt(request, is_chat, tokenizer)
             total_length = len(zmq_prompt_tokens)
+        nixl_transfer_id = (
+            f"xfer-{uuid.uuid4()}" if options.disaggregated_mode == "nixl" else None
+        )
         kv_prepare_request = build_kv_prepare_request(
             request,
             is_chat,
             options.disaggregated_mode,
+            nixl_transfer_id,
         )
         upstream_headers = None
         if options.disaggregated_mode == "nixl":
@@ -843,6 +851,8 @@ async def handle_completion(
                     status_code=502,
                     detail="Prefill response did not contain kv_transfer_params",
                 )
+            if nixl_transfer_id:
+                kv_transfer_params["transfer_id"] = nixl_transfer_id
             request = request.copy()
             request["kv_transfer_params"] = kv_transfer_params
         elif options.disaggregated_mode == "zmq":

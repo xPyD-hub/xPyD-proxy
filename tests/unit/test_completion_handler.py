@@ -316,6 +316,16 @@ class TestBuildKvPrepareRequest:
         }
         assert req["stream"] is True
 
+    def test_nixl_transfer_id_pairs_push_mode(self):
+        result = build_kv_prepare_request(
+            {"prompt": "test"},
+            is_chat=False,
+            disaggregated_mode="nixl",
+            transfer_id="xfer-1",
+        )
+
+        assert result["kv_transfer_params"]["transfer_id"] == "xfer-1"
+
 
 class TestBuildZmqPrepareRequest:
     """Tests for LMCache ZMQ prefill request construction."""

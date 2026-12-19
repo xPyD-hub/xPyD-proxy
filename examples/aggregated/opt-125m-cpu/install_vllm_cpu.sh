@@ -2,13 +2,18 @@
 
 set -euo pipefail
 
-VLLM_CPU_NIGHTLY_VERSION="${VLLM_CPU_NIGHTLY_VERSION:-0.25.2.dev202607190821}"
+VLLM_CPU_NIGHTLY_VERSION="${VLLM_CPU_NIGHTLY_VERSION:-0.35.1.dev202612160153}"
 
 python -m pip install "numpy<2"
 python -m pip install \
     "vllm-cpu-nightly==${VLLM_CPU_NIGHTLY_VERSION}" \
     "apache-tvm-ffi<0.1.13" \
     --extra-index-url https://download.pytorch.org/whl/cpu
+
+# x86 CPU vLLM requires triton-cpu, which replaces the CUDA triton wheel pulled
+# in as a dependency. Matches requirements/cpu.txt in vLLM.
+TRITON_CPU_URL="${TRITON_CPU_URL:-https://github.com/triton-lang/triton-cpu/releases/download/v3.8.0/triton-3.8.0+cpu-cp312-abi3-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl}"
+python -m pip install --force-reinstall --no-deps "${TRITON_CPU_URL}"
 
 # vLLM's CPU plugin looks for a distribution named "vllm" whose version
 # contains "cpu"; the nightly wheel ships only vllm-cpu-nightly metadata.

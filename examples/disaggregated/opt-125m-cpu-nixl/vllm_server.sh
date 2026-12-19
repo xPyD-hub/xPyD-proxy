@@ -7,6 +7,8 @@ ROLE="${1:?usage: vllm_server.sh <prefill|decode> <http-port> <side-channel-port
 PORT="${2:?usage: vllm_server.sh <prefill|decode> <http-port> <side-channel-port>}"
 SIDE_CHANNEL_PORT="${3:?usage: vllm_server.sh <prefill|decode> <http-port> <side-channel-port>}"
 MODEL_DIR="${MODEL_DIR:-/tmp/tokenizers/facebook/opt-125m}"
+# NixlConnector (pull, default) or NixlPushConnector (push).
+NIXL_CONNECTOR="${NIXL_CONNECTOR:-NixlConnector}"
 
 case "${ROLE}" in
     prefill)
@@ -51,4 +53,4 @@ exec vllm serve "${MODEL_DIR}" \
     --enforce-eager \
     --enable-request-id-headers \
     --kv-transfer-config \
-    "{\"kv_connector\":\"NixlConnector\",\"kv_role\":\"${KV_ROLE}\",\"kv_buffer_device\":\"cpu\",\"kv_load_failure_policy\":\"fail\"}"
+    "{\"kv_connector\":\"${NIXL_CONNECTOR}\",\"kv_role\":\"${KV_ROLE}\",\"kv_buffer_device\":\"cpu\",\"kv_load_failure_policy\":\"fail\"}"
