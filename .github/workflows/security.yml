@@ -32,7 +32,10 @@ jobs:
           .audit-venv/bin/pip install .
           .audit-venv/bin/pip install pip-audit
       - name: Audit runtime dependencies
-        run: .audit-venv/bin/pip-audit --strict --progress-spinner off
+        # Audit the project's declared runtime dependencies rather than the
+        # whole environment: the bumped version is not on PyPI until release,
+        # and pip-audit --strict fails on unauditable local packages.
+        run: .audit-venv/bin/pip-audit --strict --progress-spinner off .
 
   bandit:
     name: Static security analysis

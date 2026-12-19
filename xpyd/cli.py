@@ -8,7 +8,7 @@ from pathlib import Path
 
 from xpyd.config import ProxyConfig
 
-_VERSION = "1.8.0"
+_VERSION = "1.9.0"
 
 
 def _valid_port(value: str) -> int:
