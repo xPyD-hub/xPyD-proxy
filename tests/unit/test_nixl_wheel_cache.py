@@ -77,7 +77,7 @@ def test_workflows_share_nixl_cache_key():
     for name in ("cpu-example.yml", "scheduler-matrix.yml"):
         workflow = yaml.safe_load((root / ".github/workflows" / name).read_text())
         for job in workflow["jobs"].values():
-            for step in job["steps"]:
+            for step in job.get("steps", []):
                 settings = step.get("with", {})
                 if settings.get("path") == "~/.cache/xpyd-nixl-wheels":
                     keys.append(settings["key"])

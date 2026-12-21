@@ -1,0 +1,48 @@
+name: Resolve vLLM CPU version
+
+on:
+  workflow_call:
+    inputs:
+      vllm-version:
+        type: string
+        default: ""
+      latest:
+        type: boolean
+        default: false
+    outputs:
+      version:
+        value: ${{ jobs.resolve.outputs.version }}
+
+permissions:
+  contents: read
+
+jobs:
+  resolve:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 10
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Install current pip for compatible-wheel resolution
+        if: inputs.latest && inputs.vllm-version == ''
+        run: python -m pip install --upgrade pip
+      - name: Resolve exact CPU version
+        id: version
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ inputs.vllm-version }}
+          LATEST: ${{ inputs.latest }}
+        run: |
+          args=()
+          if [[ -n "${VERSION}" ]]; then
+            args=(--version "${VERSION}")
+          elif [[ "${LATEST}" == "true" ]]; then
+            args=(--latest)
+          fi
+          python .github/scripts/vllm_cpu_ci.py resolve "${args[@]}"
