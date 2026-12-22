@@ -5,21 +5,36 @@ on:
     branches: [main]
   push:
     branches: [main]
+  workflow_call:
+    inputs:
+      vllm-version:
+        type: string
+        required: true
 
 concurrency:
-  group: scheduler-matrix-${{ github.ref }}
+  group: scheduler-matrix-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
 permissions:
   contents: read
 
 jobs:
+  version:
+    uses: ./.github/workflows/resolve-vllm-cpu.yml
+    with:
+      vllm-version: ${{ inputs.vllm-version || '' }}
+
   disaggregated:
     name: Disaggregated 4P2D scheduler semantics
+    needs: version
     runs-on: ubuntu-22.04
     timeout-minutes: 120
+    env:
+      VLLM_CPU_NIGHTLY_VERSION: ${{ needs.version.outputs.version }}
     steps:
       - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
