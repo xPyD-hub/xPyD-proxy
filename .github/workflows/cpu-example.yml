@@ -5,18 +5,36 @@ on:
     branches: [main]
   push:
     branches: [main]
+  workflow_call:
+    inputs:
+      vllm-version:
+        type: string
+        required: true
+
+permissions:
+  contents: read
 
 concurrency:
   group: cpu-example-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
+  version:
+    uses: ./.github/workflows/resolve-vllm-cpu.yml
+    with:
+      vllm-version: ${{ inputs.vllm-version || '' }}
+
   aggregated:
     name: Aggregated OPT-125M
+    needs: version
     runs-on: ubuntu-22.04
     timeout-minutes: 45
+    env:
+      VLLM_CPU_NIGHTLY_VERSION: ${{ needs.version.outputs.version }}
     steps:
       - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
@@ -48,10 +66,15 @@ jobs:
 
   disaggregated-1p1d:
     name: Disaggregated OPT-125M 1P1D NIXL TCP
+    needs: version
     runs-on: ubuntu-22.04
     timeout-minutes: 90
+    env:
+      VLLM_CPU_NIGHTLY_VERSION: ${{ needs.version.outputs.version }}
     steps:
       - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
@@ -96,8 +119,11 @@ jobs:
 
   disaggregated-multi:
     name: Disaggregated OPT-125M ${{ matrix.topology }} NIXL TCP
+    needs: version
     runs-on: ubuntu-22.04
     timeout-minutes: 120
+    env:
+      VLLM_CPU_NIGHTLY_VERSION: ${{ needs.version.outputs.version }}
     strategy:
       fail-fast: false
       matrix:
@@ -116,6 +142,8 @@ jobs:
             decode-count: 2
     steps:
       - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"

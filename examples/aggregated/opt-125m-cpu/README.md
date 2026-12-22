@@ -5,6 +5,40 @@ prebuilt `vllm-cpu-nightly`, adds the distribution metadata alias required to
 activate vLLM's CPU plugin, and downloads OPT-125M from LMCache's GitHub
 Release instead of Hugging Face.
 
+## CI version updates
+
+The `vLLM CPU nightly` workflow runs daily at **03:00 Beijing time**
+(`0 19 * * *` UTC), or manually from the default branch. It resolves the latest
+non-yanked CPU wheel compatible with the CI runner and Python 3.12, then runs
+the aggregated, 1P1D pull/push, 2P1D, 1P2D, 2P2D and 4P2D scheduler suites with
+that exact version. A manual run can select an explicit candidate version.
+
+Only a completely successful run updates `.github/vllm-cpu-pin.json` on the
+`ci-vllm-cpu-pin` branch. Ordinary CPU example and scheduler CI resolve that pin
+once per workflow; a missing or unreadable pin fails CI rather than installing
+the latest wheel. Standalone example installs keep the script's default unless
+`VLLM_CPU_NIGHTLY_VERSION` is set explicitly.
+
+Failures keep the previous pin and create or comment on one tracking issue,
+with the candidate, source revision, individual lane results and a link to the
+run's logs and failure artifacts. A later successful run closes the issue.
+Only the default-branch report job can write the pin or issues; candidate tests
+have read-only permissions and do not retain checkout credentials.
+
+Before enabling these workflows, initialize the tracking branch from the
+reviewed commit containing the bootstrap pin (the existing CI version):
+
+```bash
+git push origin HEAD:refs/heads/ci-vllm-cpu-pin
+```
+
+Do not force-push or routinely merge into this branch. Nightly promotions
+maintain it independently of the source branch. GitHub Actions needs permission
+to write its contents and repository issues. Scheduled runs require the
+workflow to be merged into the default branch; GitHub may delay cron execution.
+
+## Run locally
+
 Run the complete lifecycle check with:
 
 ```bash
