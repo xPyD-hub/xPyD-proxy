@@ -29,7 +29,8 @@ avoid zero-bandwidth loopback devices. A self-hosted GPU runner remains the
 recommended target for performance testing; this CPU scenario validates
 behavior only.
 
-Run it on Ubuntu 22.04 with:
+Run it on Ubuntu 24.04 (providing GCC 13's `libgcc_s.so.1` with `__truncsfbf2`
+for `triton-cpu` BF16 kernels on CPUs without `avx512_bf16`) with:
 
 ```bash
 python -m venv .venv
