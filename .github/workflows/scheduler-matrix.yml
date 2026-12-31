@@ -27,7 +27,7 @@ jobs:
   disaggregated:
     name: Disaggregated 4P2D scheduler semantics
     needs: version
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-24.04
     timeout-minutes: 120
     env:
       VLLM_CPU_NIGHTLY_VERSION: ${{ needs.version.outputs.version }}
@@ -47,7 +47,7 @@ jobs:
       - uses: actions/cache@v6
         with:
           path: ~/.cache/xpyd-nixl-wheels
-          key: cpu-nixl-${{ runner.os }}-${{ runner.arch }}-ubuntu2204-py312-${{ hashFiles('examples/disaggregated/opt-125m-cpu-nixl/install_nixl_cpu.sh', 'examples/disaggregated/opt-125m-cpu-nixl/wheel_cache.py') }}
+          key: cpu-nixl-${{ runner.os }}-${{ runner.arch }}-ubuntu2404-py312-${{ hashFiles('examples/disaggregated/opt-125m-cpu-nixl/install_nixl_cpu.sh', 'examples/disaggregated/opt-125m-cpu-nixl/wheel_cache.py') }}
       - name: Install xPyD and vLLM CPU
         run: |
           python -m venv .venv
