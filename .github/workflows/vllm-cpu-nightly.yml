@@ -57,7 +57,7 @@ jobs:
           python-version: "3.12"
       - name: Promote verified version or report failure
         env:
-          GH_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ secrets.DAILY_ISSUE_REPORTER || github.token }}
           CANDIDATE_VERSION: ${{ needs.resolve.outputs.version }}
           RESOLVE_RESULT: ${{ needs.resolve.result }}
           CPU_RESULT: ${{ needs.cpu.result }}
