@@ -35,6 +35,7 @@ wait_for_url() {
         fi
         (( SECONDS < deadline )) || {
             echo "ERROR: timed out waiting for ${url}." >&2
+            ps -eo pid,ppid,stat,pcpu,pmem,etime,wchan:24,args >&2 || true
             return 1
         }
         sleep 2
