@@ -2,7 +2,8 @@
 
 > [!IMPORTANT]
 > **COMMIT IDENTITY AND ATTRIBUTION:** All commits must use
-> `Tony Lin <tony.lin@intel.com>`. Never include `Co-authored-by`, Copilot, or
+> `hlin99 <hlin99@163.com>` and include a `Signed-off-by: hlin99 <hlin99@163.com>`
+> trailer (e.g. `git commit -s`). Never include `Co-authored-by`, Copilot, or
 > any other agent attribution in commit messages.
 
 - Read related examples, documentation, and tests before modifying proxy behavior,
