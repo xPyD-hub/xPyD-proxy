@@ -13,8 +13,8 @@
 - Each PR must be independent — no stacking PRs or branching off feature branches.
 
 ## Commit Rules
-- **Commit identity**: `git -c user.name="hlin99" -c user.email="tony.lin@intel.com" commit -s`
-- Always use `tony.lin@intel.com` as commit email. Never use noreply address.
+- **Commit identity**: `git -c user.name="hlin99" -c user.email="hlin99@163.com" commit -s`
+- Always use `hlin99@163.com` as commit email. Never use noreply address.
 - Always include `Signed-off-by` trailer (`-s` flag) for DCO compliance.
 - Never add `Co-authored-by` trailers.
 - Follow conventional commits: `<type>: <short description>` (fix, feat, test, docs, refactor, chore, ci).
